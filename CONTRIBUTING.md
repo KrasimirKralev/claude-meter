@@ -13,6 +13,7 @@ Bug reports and focused pull requests are welcome.
 
 ```bash
 npm install
+npm run bundle:maps    # builds maps/ once; without it there is no Maps section
 npm start
 npm test
 npm run test:maps:install && npm run test:maps
