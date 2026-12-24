@@ -15,7 +15,7 @@ Claude Code keeps each login in a config dir (`CLAUDE_CONFIG_DIR`). It reads tha
 1. **One dir per account.** Each account lives in `~/.claude-<name>`. Your usual `~/.claude` login counts as an account too.
 2. **One session dir per run.** `clx` starts each interactive Claude Code in its own dir, `~/.clx-sessions/<pid>`. That dir's `.credentials.json` is a symlink into one account's dir.
 3. **A hook checks usage.** The hook `cc-handoff.sh` runs on each prompt, at the end of each turn, and after tool calls (throttled to one real check every 20 s). It compares the account's usage with your threshold (90% by default). It reads a local cache and never waits on the network.
-4. **The session moves when it hits the threshold.** clx re-points the symlink to the account with the most room on every limit window (the 5-hour, weekly and per-model limits the server reports). The next request goes out on the new account. A one-line note in the session says that it moved.
+4. **The session moves when it hits the threshold.** clx re-points the symlink to the account with the most room on every limit window (the 5-hour, weekly and per-model limits the server reports). The next request goes out on the new account. Claude is told in one line of hook context, which does not show in your transcript. You get a desktop notification if `notify-send` and a desktop session are there; if not, look in `~/.claude/clx-handoff.log`.
 5. **Idle sessions are covered too.** A small watcher per session makes the same check every 30 s. That covers a session that is waiting on background agents and so sends no hook events.
 
 clx never sees your password. It reads the token Claude Code already has, only to ask Anthropic's usage endpoint how full each account is.
